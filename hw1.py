@@ -12,71 +12,98 @@ import data
 
 # Part 1: vowel_count
 def vowel_count(text: str) -> int:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 1: implement vowel_count")
+    # this function counts the vowels in a string input, and returns the number of vowels in that string
+    vowelCount = 0
+    lowercaseString = text.lower() #makes string lowercase because its easier lol
+    for letter in lowercaseString:
+        if letter in "aeiou":
+            vowelCount +=1
+    return vowelCount
 
 
 # Part 2: short_lists
 def short_lists(items: list[list[int]]) -> list[list[int]]:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 2: implement short_lists")
+    #this function finds the lists in a list that only contain 2 integers, and returns those lists
+    short = []
+    for item in items:
+        if len(item) == 2: # if list contains 2 integers add it to new list
+            short.append(item)
+    return short # return new list
+
 
 
 # Part 3: ascending_pairs
 def ascending_pairs(items: list[list[int]]) -> list[list[int]]:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 3: implement ascending_pairs")
+    #this function takes a list of integer lists and returns the list with pairs sorted into ascending order
+    newList = []
+    for item in items:
+        if len(item) == 2: #checks if list = a pair
+            if item[0] > item[1]: # if first number is greater than second number, append second item first
+                newList.append([item[1], item[0]])
+            else: 
+                newList.append([item[0], item[1]])
+        else:
+            newList.append(item) # if list isnt a pair append it 
+    return newList #returns the new list with pairs readjusted 
 
 
 # Part 4: add_prices
 def add_prices(first: data.Price, second: data.Price) -> data.Price:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 4: implement add_prices")
+    #this function adds the prices of two items and returns the sum
+    dollars = first.dollars + second.dollars
+    cents = first.cents + second.cents
+    if cents >= 100: 
+        dollars += 1
+        cents -= 100
+    return data.Price(dollars, cents)
+
 
 
 # Part 5: rectangle_area
 def rectangle_area(rectangle: data.Rectangle) -> float:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 5: implement rectangle_area")
+    #this function finds the area of a recetangle and returns the area
+    width = rectangle.bottom_right.x - rectangle.top_left.x
+    length = rectangle.top_left.y - rectangle.bottom_right.y
+    return width*length
 
 
 # Part 6: books_by_author
 def books_by_author(author: str, books: list[data.Book]) -> list[data.Book]:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 6: implement books_by_author")
+    #returns all the books made by a certain author, function takes the author and books
+    list = []
+    for book in books:
+        if author in book.authors: 
+            list.append(book)
+    return list
 
 
 # Part 7: circle_bound
 def circle_bound(rectangle: data.Rectangle) -> data.Circle:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 7: implement circle_bound")
+    #this function takes a rectangle and returns the smallest circle that encapsulates the rectangle
+    center_x = (rectangle.top_left.x +  rectangle.bottom_right.x) / 2
+    center_y = (rectangle.top_left.y + rectangle.bottom_right.y) / 2
+    width = (rectangle.bottom_right.x - rectangle.top_left.x) 
+    height = (rectangle.top_left.y - rectangle.bottom_right.y) 
+
+    radius = ((width * width + height * height) ** .5) / 2
+    center = data.Point(center_x, center_y)
+
+    return data.Circle(center, radius)
 
 
 # Part 8: below_pay_average
 def below_pay_average(employees: list[data.Employee]) -> list[str]:
-    # TODO: Purpose: describe what this function computes.
-    # TODO: Input(s): explain each parameter.
-    # TODO: Output: explain what the function returns.
-    # TODO: Replace this exception with your implementation.
-    raise NotImplementedError("Part 8: implement below_pay_average")
+    #function finds the average pay rate of employees, then returns the employees that are below that pay average
+    if len(employees) == 0: 
+        return []
+
+    totalPay = 0
+    for employee in employees: 
+        totalPay += employee.pay_rate
+        averagePay = totalPay / len(employees)
+
+    names = []
+    for employee in employees:
+        if employee.pay_rate < averagePay: 
+            names.append(employee.name)
+    return names
